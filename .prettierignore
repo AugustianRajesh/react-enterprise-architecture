@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+coverage
+.next
+.git
+.vscode
+.idea
+*.lock
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

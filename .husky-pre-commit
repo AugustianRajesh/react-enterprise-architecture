@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Lint and format staged files
+npx lint-staged
+
+# Run type check
+npm run type-check
+
+# Run tests for changed files
+npm run test -- --changed
+
+# Exit with error if any step failed
+if [ $? -ne 0 ]; then
+  echo "❌ Pre-commit checks failed. Commit aborted."
+  exit 1
+fi
+
+echo "✅ Pre-commit checks passed!"

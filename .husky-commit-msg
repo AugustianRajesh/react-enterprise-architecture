@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Validate commit message with commitlint
+npx commitlint --edit "$1"
+
+if [ $? -ne 0 ]; then
+  echo "❌ Commit message validation failed."
+  echo "Please follow the conventional commit format:"
+  echo "  <type>(<scope>): <subject>"
+  echo ""
+  echo "Types: feat, fix, refactor, test, docs, style, build, ci, chore, perf"
+  exit 1
+fi
+
+echo "✅ Commit message validated!"
